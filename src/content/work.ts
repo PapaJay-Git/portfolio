@@ -10,6 +10,16 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "work-order-marketplace",
+    title: "A vendor work-order marketplace with Stripe Connect, built end to end",
+    summary:
+      "Owners request work, vendors quote it, do it, and prove it with photos, and the platform charges the owner and pays the vendor. I designed and built the whole flow myself.",
+    role: "Sole engineer",
+    period: "2024 – 2026",
+    stack: ["TypeScript", "Express", "Prisma", "PostgreSQL", "Stripe Connect", "Hostaway API", "React"],
+    outcome: "The core of the business: every job on the platform runs through it",
+  },
+  {
     slug: "host-desk-platform",
     title: "Building a rental-operations marketplace from the first commit",
     summary:

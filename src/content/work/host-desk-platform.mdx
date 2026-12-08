@@ -1,5 +1,3 @@
-import { Flow } from "@/components/Flow";
-
 ## Context
 
 The Host Desk is a SaaS for short-term-rental owners. An owner connects their Hostaway account, and the platform turns reservations into operational work: cleanings, trash runs, repairs. That work goes to vetted vendors, who quote it, do it, prove it with photos, and get paid through the platform.
@@ -12,32 +10,14 @@ The backend is a TypeScript and Express API on Prisma and PostgreSQL. It grew to
 
 ### The work-order marketplace
 
-This is the largest module, at about 20,000 lines, and the core of the business. A job moves through:
-
-<Flow
-  title="Work-order lifecycle with Stripe Connect"
-  steps={[
-    { label: "Quote request", note: "Owner, or a reservation automation" },
-    { label: "Vendor quote" },
-    { label: "Acceptance", note: "Card authorized via SetupIntent" },
-    { label: "Work + photo proof" },
-    { label: "Review", note: "Disputes, change requests, extra fees" },
-    { label: "Charge + payout", note: "PaymentIntent, platform fee, Connect transfer" },
-  ]}
-/>
-
-Some details that took the most care:
-
-- **Money moves only at the end.** The card is authorized when the owner accepts, and charged only after the work is reviewed. The platform fee is kept as an application fee, and the vendor's share goes out as a Stripe Connect transfer.
-- **Reality changes mid-job.** When a guest cancels a Hostaway reservation, any work orders tied to it are cancelled automatically, so a vendor is never sent to clean a stay that no longer exists.
-- **Vendors are businesses, not individuals.** A vendor company has sub-vendor crews, assigned to jobs by grade: primary, secondary, tertiary, backup, specialist. That modelling choice touches assignment, notifications, payouts and permissions.
+This is the largest module, at about 20,000 lines, and the core of the business. I built it myself, from quote request to vendor payout, and it's written up separately in [the marketplace case study](/work/work-order-marketplace).
 
 ### Everything around it
 
 - **Reservation-driven automation:** work orders created automatically from incoming reservations, with versioned per-property settings.
 - **Billing:** Stripe subscriptions, per-property plans, and admin overrides.
 - **Identity:** JWT auth with OTP and the full password lifecycle, role-based access control, and a short-lived Redis session cache.
-- **Onboarding:** property questionnaires mapped to Hostaway fields, with PDF export, plus public guidebooks.
+- **Onboarding:** a self-serve questionnaire builder whose answers map to Hostaway fields, with PDF export, plus public guidebooks.
 - **Integrations:** Hostaway (API proxy and webhooks), ClickUp (support tickets become tasks with escalation), Shopify (supply reorders through the Admin GraphQL API), HubSpot, and n8n.
 - **Real-time:** chat and notifications. I moved these from Pusher to self-hosted Socket.IO with a Redis adapter once we started hitting Pusher's daily message caps.
 
@@ -55,6 +35,15 @@ The web portal is React, TypeScript and Vite, with TanStack Query and MUI. It ha
 From March 2025 I was Associate Web Development Manager, which in practice meant technical lead of four people: two UI/UX designers, a developer, and QA. I reviewed and approved the team's PRs, planned sprints, assigned work, gave performance feedback, and reported to the project manager and CEO.
 
 I stayed the main engineer throughout. The balance I aimed for was to own the risky, cross-cutting work myself (payments, data layer, deploys) and hand off well-bounded features with a clear review standard.
+
+## Working with the people who used it
+
+The project manager brought me the features he wanted, and the operations team and other users came to me directly with problems they hit day to day. I checked each request against the existing system, planned how it would fit, and told them honestly whether it was possible and how long it would take. From April 2026, I took feature requests straight from the CEO.
+
+- **Questionnaires replaced a manual process.** Client onboarding used to mean the operations team sending me the questions they wanted to ask, and me adding them by hand. I replaced that with a questionnaire builder they could run themselves. They went on to reuse it for property guidebooks and work-order rules, without needing a developer.
+- **Training, then handing off.** I onboarded our cleaners and customer service team onto the app myself. Once the customer service team was comfortable, they trained and supported other users.
+- **Support.** Users reported bugs through a form in the app, and I handled those reports and support tickets.
+- **Partners.** I joined calls with Hostaway's team and worked with them on a shared Slack through their API partner approval: how our requests identified themselves, and testing against sandbox accounts.
 
 ## Results
 

@@ -19,11 +19,14 @@ export const jobs: Job[] = [
       { title: "Web Developer", period: "Sep 2024 – Feb 2025" },
     ],
     summary:
-      "Joined at the start of the codebase and became its primary engineer. Took over technical direction in December 2024, then led a team of four (two designers, a developer, QA) while still writing most of the platform.",
+      "Joined at the start of the codebase and became its primary engineer. Took over technical direction in December 2024, then led a team of four (two designers, a developer, QA) while still writing most of the platform, and worked directly with the CEO, project manager, and operations team on what to build.",
     highlights: [
+      "Built the vendor work-order marketplace end to end, solo: quotes, card authorization and capture, Stripe Connect platform fee and vendor payouts, photo proof, disputes, change requests, and reservation-driven automation.",
+      "Took feature requests from the CEO, project manager, and operations team; assessed feasibility against the existing system, set realistic timelines, and delivered each through build, testing, and release.",
+      "Turned the operations team's manual client-onboarding process into a self-serve questionnaire builder, later reused for property guidebooks and work-order rules.",
+      "Onboarded and trained cleaners and customer service staff, who then trained other users; handled bug reports and support tickets; worked with Hostaway's team on API partner approval.",
       "Wrote about three-quarters of the backend and web portal: 218 Prisma models, ~523 API handlers, 107 portal routes across six user roles.",
       "Re-platformed the backend from JavaScript and raw SQL to TypeScript and Prisma, then migrated production from SQL Server to self-hosted PostgreSQL on my own (major queries ~5 s → under 1 s).",
-      "Built the Stripe Connect work-order marketplace: authorization, capture, platform fee, and vendor payouts.",
       "Designed and built health-gated blue-green deploys on self-hosted GitHub Actions runners, ending deploy downtime.",
       "Built, as sole engineer, a rate-limit-aware Hostaway/Guesty data pipeline (~382 tests) that feeds the company's AI assistant.",
       "Moved real-time chat and notifications from Pusher to self-hosted Socket.IO with Redis.",
@@ -42,15 +45,6 @@ export const jobs: Job[] = [
       "Payroll system with PIN/password authentication and automated PDF payslips.",
       "Point-of-sale and internal system interfaces in Vue.js and Tailwind.",
     ],
-  },
-  {
-    company: "Independent",
-    context: "Part-time · alongside full-time roles",
-    period: "2023 – May 2025",
-    roles: [{ title: "Freelance Web Developer", period: "2023 – May 2025" }],
-    summary:
-      "Built custom Laravel systems for paying student clients' capstone projects: role-based dashboards, document uploads, PDF generation, installment payments, and real-time messaging.",
-    highlights: [],
   },
 ];
 

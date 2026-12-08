@@ -1,0 +1,39 @@
+import { Flow } from "@/components/Flow";
+
+## Context
+
+The Host Desk connects short-term-rental owners with vetted vendors for the work a rental needs between stays: cleanings, trash runs, repairs. The work-order marketplace is where that happens, and it's the core of the business. Owners request work, vendors quote it and do it, and the platform handles the money in between.
+
+I designed and built the whole flow myself, from the first quote request to the vendor's payout. At about 20,000 lines, it's the largest module in the platform and the work I'm proudest of.
+
+## The flow
+
+<Flow
+  title="Work-order lifecycle with Stripe Connect"
+  steps={[
+    { label: "Quote request", note: "Owner, or a reservation automation" },
+    { label: "Vendor quote" },
+    { label: "Acceptance", note: "Card authorized via SetupIntent" },
+    { label: "Work + photo proof" },
+    { label: "Review", note: "Disputes, change requests, extra fees" },
+    { label: "Charge + payout", note: "PaymentIntent, platform fee, Connect transfer" },
+  ]}
+/>
+
+## Decisions that took the most care
+
+- **Money moves only at the end.** The owner's card is authorized when they accept a quote, and charged only after the work is reviewed. Vendors know the payment is secured before they start.
+- **The platform fee and the payout happen in one charge.** The platform keeps its share as an application fee, and the vendor's share goes out as a Stripe Connect transfer to their connected account. Vendors onboard to Stripe Connect from their own business portal.
+- **Proof before payment.** Vendors upload photos of the completed work, and the owner reviews them before the charge happens.
+- **Jobs change after they're accepted.** Real work rarely matches the original quote, so the flow supports change requests, additional fees, and disputes without restarting the job. After completion, owners rate the vendor.
+- **Reservations drive the work.** Work orders can be created automatically from incoming Hostaway reservations. When a guest cancels, any work orders tied to that reservation are cancelled too, so a vendor is never sent to clean a stay that no longer exists.
+- **Vendors are businesses, not individuals.** A vendor company has sub-vendor crews, assigned to jobs by grade: primary, secondary, tertiary, backup, specialist. That one modelling choice touches assignment, notifications, payouts, and permissions.
+
+## Working with the people who use it
+
+The flow wasn't designed in isolation. The operations team, the project manager, and later the CEO brought me their requests and the problems they hit day to day. I checked each one against the existing flow, planned the change, and was honest about timelines when something didn't fit.
+
+## What I'd do differently
+
+- **Add test coverage earlier on the money path.** Payments and work-order state are where bugs cost real money, and I would have wanted many more tests there, sooner.
+- **Write decisions down as they're made.** Much of the reasoning behind the flow lived in my head and in PR descriptions. Short decision records would have made handover easier.

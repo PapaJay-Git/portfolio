@@ -28,6 +28,10 @@ export default function HomePage() {
             <span className="text-fg">The Host Desk</span>, moved it to self-hosted PostgreSQL, built its Stripe Connect
             payments, and led a team of four while staying the main engineer.
           </p>
+          <p>
+            I also worked directly with the CEO, the project manager, and operations to turn what they needed into
+            features, then trained our cleaners and customer service team on what shipped.
+          </p>
           <p>I care about boring deploys, honest data, and systems the next engineer can actually read.</p>
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
@@ -42,7 +46,7 @@ export default function HomePage() {
           </Link>
           <span className="flex items-center gap-2 text-muted">
             <span className="size-1.5 rounded-full bg-accent" aria-hidden />
-            Open to full-time roles from December 2026
+            Open to full-time roles now
           </span>
         </div>
       </section>
@@ -101,7 +105,8 @@ export default function HomePage() {
 
       <Section title="Contact">
         <p className="max-w-2xl text-lg leading-relaxed">
-          Hiring for a backend, full-stack, or tech-lead role? The fastest way to reach me is{" "}
+          Hiring for a full-stack, backend, tech-lead, or solutions and implementation role? The fastest way to reach me
+          is{" "}
           <a href={`mailto:${site.email}`} className="underline decoration-accent underline-offset-4">
             {site.email}
           </a>

@@ -24,6 +24,11 @@ export default function AboutPage() {
             Most of my work sits where products tend to break: payments, data migrations, third-party APIs with strict
             rate limits, and deploys. I like making those parts boring.
           </p>
+          <p>
+            Our project manager, our operations team, and from April 2026 the CEO brought me what they needed. I worked
+            out what was possible, set timelines, built it, and trained our cleaners and customer service team on what
+            shipped.
+          </p>
           <h2>How I work with AI</h2>
           <p>
             I use Cursor and Claude Code every day, inside a multi-agent workflow with planning, building, QC and
@@ -33,7 +38,7 @@ export default function AboutPage() {
           </p>
           <h2>Before this</h2>
           <p>
-            I started in PHP and Laravel: in-house systems at a food manufacturer, and freelance builds alongside. At STI
+            I started in PHP and Laravel, building in-house systems at a food manufacturer. At STI
             College Tarlac I led the four-person team behind E-SKWELA, a school management system that Santo Cristo
             School in Tarlac City went on to use.
           </p>
